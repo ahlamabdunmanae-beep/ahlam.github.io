@@ -3,43 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>รวมผลงาน - Ahlam</title>
-    <!-- เรียกใช้ Bootstrap 5 เพื่อความสวยงาม -->
+    <title>รวมผลงานส่งอาจารย์ - Ahlam</title>
+    <!-- Bootstrap 5 CSS -->
     <link href="https://jsdelivr.net" rel="stylesheet">
-</head>
-<body class="bg-light">
+    <!-- ฟอนต์ภาษาไทย Prompt -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- ไอคอน Bootstrap Icons -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f4f7f6;
+            color: #2d3748;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* ส่วนหัวด้านบน */
+        .header-banner {
+            background: linear-gradient(120deg, #0f172a 0%, #1e40af 100%);
+            color: #ffffff;
+            padding: 3rem 0;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+        }
+        .student-pill {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.35rem 1.25rem;
+            border-radius: 50rem;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        /* กรอบงาน 1 งาน 1 กรอบ */
+        .work-box {
+            background: #ffffff;
+            border-radius: 1.25rem;
+            padding: 1.75rem 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-left: 6px solid #3b82f6; /* แถบสีด้านซ้าย */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.25s ease;
+        }
+        .work-box:hover {
+            transform: translateX(6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+        /* แยกสีแถบด้านซ้ายตามประเภทงาน */
+        .work-box.work-form { border-left-color: #2563eb; }
+        .work-box.work-calc { border-left-color: #10b981; }
+        .work-box.work-game { border-left-color: #f59e0b; }
 
-    <div class="container py-5">
-        <div class="card shadow-sm mx-auto" style="max-width: 500px;">
-            <div class="card-header bg-primary text-white text-center">
-                <h4 class="mb-0">รวมโปรเจกต์ทั้งหมด</h4>
-            </div>
-            <div class="card-body">
-                <p class="text-muted text-center">คลิกเลือกหน้าเว็บที่ต้องการเปิดใช้งาน</p>
-                
-                <!-- รายการลิงก์ไปยังไฟล์ HTML อื่นๆ -->
-                <div class="list-group">
-                    <a href="bsform.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                        📝 แบบฟอร์ม (bsform.html)
-                        <span class="badge bg-primary rounded-pill">เปิด</span>
-                    </a>
-                    
-                    <a href="calculate.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                        🧮 โปรแกรมคำนวณ (calculate.html)
-                        <span class="badge bg-primary rounded-pill">เปิด</span>
-                    </a>
-                    
-                    <a href="game.html" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                        🎮 เกม (game.html)
-                        <span class="badge bg-primary rounded-pill">เปิด</span>
-                    </a>
-                </div>
-            </div>
-            <div class="card-footer text-center text-muted small">
-                รหัสนักศึกษา: 6720310125
+        .work-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.85rem;
+            flex-shrink: 0;
+        }
+        .work-number {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        .btn-open {
+            border-radius: 0.75rem;
+            padding: 0.65rem 1.5rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ส่วนหัวเว็บ -->
+    <header class="header-banner text-center">
+        <div class="container">
+            <h1 class="fw-semibold mb-1">รวมผลงานปฏิบัติการพัฒนาเว็บ</h1>
+            <p class="mb-2 text-white-50">จัดทำโดย Ahlam Abdunmanae</p>
+            <div class="student-pill">
+                <i class="bi bi-person-vcard me-1"></i> รหัสนักศึกษา: 6720310125
             </div>
         </div>
-    </div>
+    </header>
+
+    <!-- ส่วนเนื้อหาหลัก (จำกัดความกว้างให้อยู่กึ่งกลาง อ่านง่าย) -->
+    <main class="container flex-grow-1" style="max-width: 850px;">
+        
+        <!-- กรอบงานที่ 1 -->
+        <div class="work-box work-form d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3 gap-md-4">
+                <div class="work-icon bg-primary bg-opacity-10 text-primary">
+                    <i class="bi bi-ui-checks-grid"></i>
+                </div>
+                <div>
+                    <span class="work-number">ชิ้นงานที่ 01 • bsform.html</span>
+                    <h4 class="fw-semibold mb-1">ระบบแบบฟอร์มออนไลน์ (Bootstrap Form)</h4>
+                    <p class="text-muted mb-0 small">
+                        ออกแบบและจัดวางองค์ประกอบของแบบฟอร์มรับข้อมูลด้วย Bootstrap 5 ให้รองรับทุกขนาดหน้าจอ
+                    </p>
+                </div>
+            </div>
+            <div class="text-end mt-2 mt-md-0">
+                <a href="bsform.html" class="btn btn-primary btn-open w-100 w-md-auto">
+                    เปิดดูงาน <i class="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- กรอบงานที่ 2 -->
+        <div class="work-box work-calc d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3 gap-md-4">
+                <div class="work-icon bg-success bg-opacity-10 text-success">
+                    <i class="bi bi-calculator-fill"></i>
+                </div>
+                <div>
+                    <span class="work-number">ชิ้นงานที่ 02 • calculate.html</span>
+                    <h4 class="fw-semibold mb-1">โปรแกรมคำนวณ (Web Calculator)</h4>
+                    <p class="text-muted mb-0 small">
+                        พัฒนาฟังก์ชันการรับค่าตัวเลขและประมวลผลลัพธ์แบบโต้ตอบได้ทันทีบนหน้าเว็บ
+                    </p>
+                </div>
+            </div>
+            <div class="text-end mt-2 mt-md-0">
+                <a href="calculate.html" class="btn btn-success btn-open w-100 w-md-auto">
+                    เปิดดูงาน <i class="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- กรอบงานที่ 3 -->
+        <div class="work-box work-game d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3 gap-md-4">
+                <div class="work-icon bg-warning bg-opacity-10 text-warning">
+                    <i class="bi bi-controller"></i>
+                </div>
+                <div>
+                    <span class="work-number">ชิ้นงานที่ 03 • game.html</span>
+                    <h4 class="fw-semibold mb-1">มินิเกมบนเบราว์เซอร์ (Mini Web Game)</h4>
+                    <p class="text-muted mb-0 small">
+                        สร้างเกมขนาดเล็กด้วยโครงสร้าง HTML ร่วมกับระบบตรรกะและการควบคุมการเล่น
+                    </p>
+                </div>
+            </div>
+            <div class="text-end mt-2 mt-md-0">
+                <a href="game.html" class="btn btn-warning text-dark btn-open w-100 w-md-auto">
+                    เปิดดูงาน <i class="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ส่วนท้ายเว็บ -->
+    <footer class="text-center py-4 mt-4 text-muted small">
+        <div class="container">
+            <p class="mb-0">จัดทำเพื่อส่งงานรายวิชา • รหัสนักศึกษา 6720310125</p>
+        </div>
+    </footer>
 
 </body>
 </html>
